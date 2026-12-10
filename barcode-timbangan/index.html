@@ -54,6 +54,30 @@
       </button>
 
       <nav class="main-nav" id="main-nav" aria-label="Navigasi utama">
+                <div class="nav-dropdown-wrap">
+          <button class="nav-dropdown-btn" id="produk-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="produk-menu">
+            Produk
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown" id="produk-menu" aria-label="Daftar produk">
+            <a href="/timbanganpresisi-staging/jto-pro/">Whale JTO Pro</a>
+            <a href="/timbanganpresisi-staging/jto-standard/">Whale JTO Standard</a>
+            <a href="/timbanganpresisi-staging/jto-standard-android/">Whale JTO Standard Android</a>
+            <a href="/timbanganpresisi-staging/jto-smart-scanner/">Whale JTO Smart Scanner</a>
+            <a href="/timbanganpresisi-staging/jto-smartscan-android/">Whale JTO SmartScan Android</a>
+            <a href="/timbanganpresisi-staging/jembatan-timbang-tanpa-operator/">Jembatan Timbang Tanpa Operator</a>
+            <a href="/timbanganpresisi-staging/jto-multi-item/">Whale JTO Multi Item</a>
+            <a href="/timbanganpresisi-staging/jto-multiitem-android/">Whale JTO MultiItem Android</a>
+            <a href="/timbanganpresisi-staging/whale-cwo/">Whale CWO</a>
+            <a href="/timbanganpresisi-staging/whale-cwo-android/">Whale CWO Android</a>
+            <a href="/timbanganpresisi-staging/whale-batchweigh-android/">Whale BatchWeigh Android</a>
+            <a href="/timbanganpresisi-staging/whale-count-android/">Whale Count Android</a>
+            <a href="/timbanganpresisi-staging/whale-data-record/">Whale Data Record</a>
+            <a href="/timbanganpresisi-staging/pos-timbangan/">Whale POS</a>
+            <a href="/timbanganpresisi-staging/whale-pos-inventory/">Whale POS Inventory</a>
+            <a href="/timbanganpresisi-staging/whale-pos-android/">Whale POS Android</a>
+          </div>
+        </div>
         <a href="/timbanganpresisi-staging/software-timbangan/">Software Timbangan</a>
         <a href="/timbanganpresisi-staging/#perangkat">Perangkat Timbangan</a>
         <a href="/timbanganpresisi-staging/blog/">Blog</a>
@@ -295,6 +319,28 @@
         toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
         toggle.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
       });
+
+      var produkWrap = document.querySelector('.nav-dropdown-wrap');
+      var produkBtn = document.getElementById('produk-toggle');
+      if (produkWrap && produkBtn) {
+        var setProduk = function (open) {
+          produkWrap.classList.toggle('open', open);
+          produkBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
+        produkBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          setProduk(!produkWrap.classList.contains('open'));
+        });
+        document.addEventListener('click', function (e) {
+          if (!produkWrap.contains(e.target)) setProduk(false);
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && produkWrap.classList.contains('open')) {
+            setProduk(false);
+            produkBtn.focus();
+          }
+        });
+      }
     })();
   </script>
 

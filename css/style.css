@@ -164,16 +164,17 @@ h1, h2, h3, h4 {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
 }
 
 .main-nav a {
   color: #C9D8E2;
   text-decoration: none;
   font-weight: 500;
-  font-size: .98rem;
-  padding: 10px 14px;
+  font-size: .95rem;
+  padding: 10px 10px;
   border-radius: var(--radius-sm);
+  white-space: nowrap;
   transition: color .2s ease, background .2s ease;
 }
 .main-nav a:hover {
@@ -185,9 +186,89 @@ h1, h2, h3, h4 {
   background: rgba(193, 235, 233, .1);
 }
 
+/* Dropdown Produk di header: buka lewat hover/fokus (desktop) dan klik;
+   panel menempel ke .main-nav (position: relative) agar selalu di dalam
+   viewport, dua kolom mengikuti urutan Produk di footer. */
+.main-nav { position: relative; }
+.nav-dropdown-wrap { display: flex; }
+.nav-dropdown-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  color: #C9D8E2;
+  font-weight: 500;
+  font-size: .95rem;
+  padding: 10px 10px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  transition: color .2s ease, background .2s ease;
+}
+.nav-dropdown-btn svg {
+  width: 14px;
+  height: 14px;
+  transition: transform .25s ease;
+}
+.nav-dropdown-btn:hover,
+.nav-dropdown-wrap.open .nav-dropdown-btn,
+.nav-dropdown-wrap:focus-within .nav-dropdown-btn {
+  color: var(--accent);
+  background: rgba(193, 235, 233, .07);
+}
+.nav-dropdown-wrap.open .nav-dropdown-btn svg { transform: rotate(180deg); }
+
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  transform: translateY(6px);
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(8, auto);
+  column-gap: 8px;
+  min-width: 580px;
+  background: var(--surface-deep);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 10px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .22s ease-out, transform .22s ease-out, visibility .22s;
+  z-index: 120;
+}
+/* Jembatan hover: penunjuk tidak putus saat turun dari tombol ke panel. */
+.nav-dropdown::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -12px;
+  height: 12px;
+}
+.nav-dropdown-wrap:hover .nav-dropdown,
+.nav-dropdown-wrap:focus-within .nav-dropdown,
+.nav-dropdown-wrap.open .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.main-nav .nav-dropdown a {
+  display: block;
+  padding: 8px 12px;
+  font-size: .95rem;
+  white-space: nowrap;
+}
+
 /* CTA di dalam nav: tombol kecil, ikon SVG inline. */
 .main-nav .btn {
-  margin-left: 12px;
+  margin-left: 8px;
+  white-space: nowrap;
 }
 
 /* BUGFIX kontras: `.main-nav a` (0,1,1) mengalahkan `.btn-wa` (0,1,0),
@@ -725,6 +806,36 @@ h1, h2, h3, h4 {
   .site-header.nav-open .main-nav { display: flex; }
   .main-nav a { padding: 12px 10px; }
   .main-nav .btn { margin: 8px 0 0; }
+  /* Dropdown Produk jadi akordeon di dalam panel hamburger. */
+  .nav-dropdown-wrap { display: block; }
+  .nav-dropdown-btn {
+    width: 100%;
+    justify-content: space-between;
+    padding: 12px 10px;
+  }
+  .nav-dropdown {
+    position: static;
+    transform: none;
+    display: none;
+    grid-auto-flow: row;
+    grid-template-rows: none;
+    min-width: 0;
+    border: none;
+    border-radius: var(--radius-sm);
+    box-shadow: none;
+    background: rgba(193, 235, 233, .05);
+    margin: 2px 0 6px;
+    padding: 6px;
+    max-height: 46vh;
+    overflow-y: auto;
+  }
+  .nav-dropdown::before { display: none; }
+  .nav-dropdown-wrap.open .nav-dropdown {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
 }
 
 @media (max-width: 640px) {
